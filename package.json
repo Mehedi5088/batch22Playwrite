@@ -1,0 +1,14 @@
+{
+  "name": "batch22",
+  "version": "1.0.0",
+  "description": "This is our practice project with playwright",
+  "license": "ISC",
+  "author": "Mehedi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {},
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}

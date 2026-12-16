@@ -6,7 +6,11 @@
   "author": "Mehedi",
   "type": "module",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "npx playwright test",
+    "test:chrome": "npx playwright test --project=chromium",
+    "report": "npx playwright show-report"
+  },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12"

@@ -12,6 +12,12 @@ test.describe('Register Form', () => {
         await registerPage.enterLastName('Hasan');
         await registerPage.enterEmail('mehedi@example.com');
         await registerPage.selectGender();
+        await registerPage.enterNumber("0123456789");
+    await registerPage.enterDateYear("22-5-2026");
+    // await registerPage.enterSubject("English");
+    await registerPage.enterHobbi();
+    await registerPage.enterAddress("Dhaka,Bangladesh");
+    await registerPage.enterSubmitBtn();
         // await page.waitForTimeout(10000);
         await page.pause();
     });

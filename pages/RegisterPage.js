@@ -9,6 +9,14 @@ class RegisterPage{
         this.LastName = page.getByPlaceholder('Last Name');
         this.userEmail = page.locator('#userEmail');
         this.gender = page.locator("#gender-radio-1");
+        this.userNumber = page.locator("#userNumber");
+        this.dateOfBirthInput = page.locator("#dateOfBirthInput");
+        this.hobbies = page.locator("#hobbies-checkbox-1");
+        this.uploadPicture = page.locator("#uploadPicture");
+        this.currentAddress = page.locator("#currentAddress");
+        this.state = page.locator("#react-select-3-input");
+        this.city = page.locator("#react-select-4-input");
+        this.submit = page.locator("#submit");
     }
 
     async gotoURL(){
@@ -31,6 +39,35 @@ class RegisterPage{
     }
     async selectGender(){
         await this.gender.click();
+    }
+
+    async enterUserNumber(){
+        await this.userNumber.fill('01647781717');
+    }
+    async selectDOB()
+    {
+        await this.dateOfBirthInput.fill('01 Jan 2000');
+    }
+    async selectHobbies(){
+        await this.hobbies.click();
+    }
+    async uploadImage(){
+        await this.uploadPicture.setInputFiles('/home/mehedi/Pictures/Screenshots/12.png');
+    }
+
+    async enterCurrentAddress(){
+        await this.currentAddress.fill('Dhaka, Bangladesh');
+    }
+    async selectState(){
+        await this.state.fill('Haryana');
+        await this.state.press('Enter');
+        await this.city.fill('karnal');
+        await this.city.press('Enter');
+    }
+
+    async submitForm(){
+        await this.submit.click();
+        await this.page.mouse.click(10, 10);
     }
 
     async closeURL(){

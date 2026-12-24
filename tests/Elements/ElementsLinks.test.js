@@ -2,30 +2,32 @@ import { test, expect } from "@playwright/test";
 import { ElementsLinks } from "../../Pages/Elements/ElementsLinks.js";
 
 test.describe("Exploring Links", () => {
-  test("Following links will open new tab", async ({ page }) => {
-    const elementsLinks = new ElementsLinks(page);
-    const url = "https://demoqa.com/";
-    const home = await elementsLinks.homeLocator;
-    const homeExa = await elementsLinks.homeExaLocator;
+  const url = "https://demoqa.com/";
+  let elementsLinks;
+
+  test.beforeEach(async ({ page }) => {
+    elementsLinks = new ElementsLinks(page);
     await elementsLinks.navigateTo(url);
     await elementsLinks.clickElements();
     await elementsLinks.clickLinksMenu();
+  });
+
+  test("Following links will open new tab", async ({ page }) => {
+    const home = elementsLinks.homeLocator;
+    const homeExa = elementsLinks.homeExaLocator;
 
     const homeTab = await elementsLinks.createNewTab(home);
-    await expect(homeTab).toHaveURL(url); // Validation goes here
+    await expect(homeTab).toHaveURL(url);
     await homeTab.close();
     await page.bringToFront();
 
     const homeExaTab = await elementsLinks.createNewTab(homeExa);
-    await expect(homeExaTab).toHaveURL(url); // Validation goes here
+    await expect(homeExaTab).toHaveURL(url);
     await homeExaTab.close();
     await page.bringToFront();
   });
 
-  test("Following links will send an api call", async ({ page }) => {
-    const elementsLinks = new ElementsLinks(page);
-    const url = "https://demoqa.com/";
-
+  test("Following links will send an api call", async () => {
     const response = elementsLinks.responseLocator;
     const created = elementsLinks.createdLocator;
     const noContent = elementsLinks.noContentLocator;
@@ -34,10 +36,6 @@ test.describe("Exploring Links", () => {
     const unauthorized = elementsLinks.unauthorizedLocator;
     const forbidden = elementsLinks.forbiddenLocator;
     const notFound = elementsLinks.notFoundLocator;
-
-    await elementsLinks.navigateTo(url);
-    await elementsLinks.clickElements();
-    await elementsLinks.clickLinksMenu();
 
     await created.click();
     await expect(response).toContainText("201");
@@ -66,6 +64,5 @@ test.describe("Exploring Links", () => {
     await notFound.click();
     await expect(response).toContainText("404");
     await expect(response).toContainText("Not Found");
-    
   });
 });

@@ -11,6 +11,8 @@ test.describe("Clicking Check Box", () => {
     await elementCheckBox.clickCheckBoxMenu();
     await elementCheckBox.clickHomeCheckBox();
 
+    // Validation goes here
+
     await expect(elementCheckBox.homeCheckBox).toHaveClass(
       /rc-tree-checkbox-checked/,
     );

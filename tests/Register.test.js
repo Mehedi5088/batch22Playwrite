@@ -12,7 +12,15 @@ test.describe('Register Form', () => {
         await registerPage.enterLastName("Karim");
         await registerPage.enterEmail("Karim@gmail.com");
         await registerPage.selectGender();
+        await registerPage.enterUserNumber();
+        await registerPage.selectDOB();
+        await registerPage.enterSubject();
+        await registerPage.selectHobbies();
+        await registerPage.uploadPicture();
+        await registerPage.enterAddress();
+        await registerPage.selectState();
+        await registerPage. submitForm();
         // await page.waitForTimeout(12000);
-        await page.pause();
+        //await page.pause();
     });
 });

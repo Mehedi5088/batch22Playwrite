@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 class BasePage{
       constructor(page) {
         this.page = page;
-        this.pageUrl = "https://demowebshop.tricentis.com/";
+        this.pageUrl = "Demo Web Shop/";
     }
     
 
